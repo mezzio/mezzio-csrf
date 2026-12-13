@@ -25,6 +25,6 @@ class FlashCsrfGuard implements CsrfGuardInterface
     public function validateToken(string $token, string $csrfKey = '__csrf'): bool
     {
         $storedToken = $this->flashMessages->getFlash($csrfKey, '');
-        return $token === $storedToken;
+        return $storedToken !== '' && $token === $storedToken;
     }
 }

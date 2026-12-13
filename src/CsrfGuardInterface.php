@@ -22,6 +22,9 @@ interface CsrfGuardInterface
      * the session.
      *
      * CSRF tokens should EXPIRE after the first hop.
+     *
+     * Validation fails when no token is stored for the given key; an empty
+     * submitted token is therefore never considered valid.
      */
     public function validateToken(string $token, string $csrfKey = '__csrf'): bool;
 }

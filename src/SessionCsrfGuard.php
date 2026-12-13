@@ -26,6 +26,6 @@ class SessionCsrfGuard implements CsrfGuardInterface
     {
         $storedToken = $this->session->get($csrfKey, '');
         $this->session->unset($csrfKey);
-        return $token === $storedToken;
+        return $storedToken !== '' && $token === $storedToken;
     }
 }

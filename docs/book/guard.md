@@ -123,7 +123,9 @@ Note that `validateToken()` always returns `false` when no token was generated
 and stored for the current session, or when the submitted token is empty.
 Omitting the `__csrf` field — as in the `$data['__csrf'] ?? ''` idiom above —
 can therefore never bypass validation. Tokens are single-use: a validation
-attempt consumes the stored token, whether or not it succeeds.
+attempt consumes the stored token, whether or not it succeeds. (The one
+exception is the `FlashCsrfGuard`, where the token expires only at the end of
+the hop.)
 
 This approach allows you to prevent CSRF attacks _separately_ from normal form
 validation, which can also simplify how your forms are structured.

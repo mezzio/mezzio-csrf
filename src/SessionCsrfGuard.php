@@ -7,6 +7,8 @@ namespace Mezzio\Csrf;
 use Mezzio\Session\SessionInterface;
 
 use function bin2hex;
+use function hash_equals;
+use function is_string;
 use function random_bytes;
 
 class SessionCsrfGuard implements CsrfGuardInterface
@@ -26,6 +28,6 @@ class SessionCsrfGuard implements CsrfGuardInterface
     {
         $storedToken = $this->session->get($csrfKey, '');
         $this->session->unset($csrfKey);
-        return $storedToken !== '' && $token === $storedToken;
+        return is_string($storedToken) && $storedToken !== '' && hash_equals($storedToken, $token);
     }
 }

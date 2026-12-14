@@ -7,6 +7,8 @@ namespace Mezzio\Csrf;
 use Mezzio\Flash\FlashMessagesInterface;
 
 use function bin2hex;
+use function hash_equals;
+use function is_string;
 use function random_bytes;
 
 class FlashCsrfGuard implements CsrfGuardInterface
@@ -25,6 +27,6 @@ class FlashCsrfGuard implements CsrfGuardInterface
     public function validateToken(string $token, string $csrfKey = '__csrf'): bool
     {
         $storedToken = $this->flashMessages->getFlash($csrfKey, '');
-        return $storedToken !== '' && $token === $storedToken;
+        return is_string($storedToken) && $storedToken !== '' && hash_equals($storedToken, $token);
     }
 }

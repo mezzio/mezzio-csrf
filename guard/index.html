@@ -325,6 +325,9 @@ interface CsrfGuardInterface
      * the session.
      *
      * CSRF tokens should EXPIRE after the first hop.
+     *
+     * Validation fails when no token is stored for the given key; an empty
+     * submitted token is therefore never considered valid.
      */
     public function validateToken(string $token, string $csrfKey = '__csrf') : bool;
 }</code></pre>
@@ -406,6 +409,13 @@ class ProcessBookFormHandler implements MiddlewareInterface
         // process form normally and return a response...
     }
 }</code></pre>
+<p>Note that <code>validateToken()</code> always returns <code>false</code> when no token was generated
+and stored for the current session, or when the submitted token is empty.
+Omitting the <code>__csrf</code> field — as in the <code>$data['__csrf'] ?? ''</code> idiom above —
+can therefore never bypass validation. Tokens are single-use: a validation
+attempt consumes the stored token, whether or not it succeeds. (The one
+exception is the <code>FlashCsrfGuard</code>, where the token expires only at the end of
+the hop.)</p>
 <p>This approach allows you to prevent CSRF attacks <em>separately</em> from normal form
 validation, which can also simplify how your forms are structured.</p>
 <p>We provide two guard implementations, one using the base session container
